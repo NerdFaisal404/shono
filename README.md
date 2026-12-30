@@ -31,8 +31,10 @@ dependencies:
     git: https://github.com/NerdFaisal404/shono
 ```
 
-Needs Flutter 3.44, Android 6 (API 23) or iOS 13, and for now [Rust](https://rustup.rs) on the computer that builds the
-app: the native library is compiled during the build.
+Needs Flutter 3.44, Android 6 (API 23) or iOS 13.
+
+Android builds use a prebuilt native library, checked against a SHA-256. iOS builds compile it for now, which needs
+[Rust](https://rustup.rs) on your Mac.
 
 **iOS**: add to `ios/Runner/Info.plist`
 
@@ -126,9 +128,10 @@ Measured with [`benchmark_test.dart`](example/integration_test/benchmark_test.da
 
 | Device | Load the model | File speed | Word on screen after | Final text after the end |
 |---|---|---|---|---|
-| Android 14 emulator (x86-64, GitHub runner) | 132 ms | 22x real time | 490 ms | 232 ms |
+| iPhone simulator, iOS 26.4 (GitHub's Mac) | 259 ms | 36x real time | 429 ms | 151 ms |
+| Android 14 emulator (GitHub's x86-64 machine) | 132 ms | 22x real time | 490 ms | 232 ms |
 
-*File speed* is seconds of speech transcribed per second of work. An emulator says little about a phone, so please run it
+*File speed* is seconds of speech transcribed per second of work. Emulators say little about phones, so please run it
 on yours and open a pull request with the row it prints:
 
 ```sh
