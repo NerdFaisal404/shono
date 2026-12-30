@@ -7,6 +7,17 @@
 
 *Shono* (শোনো) is Bangla for "listen".
 
+| English | বাংলা (Bengali) | العربية (Arabic) |
+|:---:|:---:|:---:|
+| <img src="doc/media/english.gif" width="240" alt="Live captions in English"> | <img src="doc/media/bengali.gif" width="240" alt="Live captions in Bengali"> | <img src="doc/media/arabic.gif" width="240" alt="Live captions in Arabic"> |
+| **हिन्दी (Hindi)** | **اردو (Urdu)** | **Español (Spanish)** |
+| <img src="doc/media/hindi.gif" width="240" alt="Live captions in Hindi"> | <img src="doc/media/urdu.gif" width="240" alt="Live captions in Urdu"> | <img src="doc/media/spanish.gif" width="240" alt="Live captions in Spanish"> |
+
+**[Watch it with sound](doc/media/demo.mp4)** (85 seconds). These are unedited captions of people reading aloud, on an
+iPhone simulator. The recordings are played into Shono's live audio at the speed of speech, so the result can be compared
+with the sentence that was read. See [how each language did](doc/test-cases.md), mistakes included, or run
+[the demo](example/lib/demo.dart) yourself.
+
 ```dart
 final shono = await Shono.load('en');
 
@@ -222,6 +233,10 @@ Accuracy differs a lot between languages, so try yours in the [web demo](https:/
 
 [`example/`](example) is an app with live captions, file transcription and language detection.
 
+| Live captions | A file | Languages |
+|:---:|:---:|:---:|
+| <img src="doc/media/android-live.png" width="240" alt="The Live tab with its microphone button"> | <img src="doc/media/android-file.png" width="240" alt="A transcribed file: 10.5 s of speech in 0.4 s"> | <img src="doc/media/android-languages.png" width="240" alt="The searchable list of languages"> |
+
 ```sh
 cd example && flutter run --release
 ```
@@ -241,6 +256,7 @@ The recognition is [tinyasr](https://github.com/dkaraush/tinyasr) and its models
 [Silero VAD](https://github.com/snakers4/silero-vad) (MIT). The models were trained mainly on
 [YODAS v3](https://huggingface.co/datasets/espnet/yodas3) (CC BY 3.0). Files are decoded by
 [Symphonia](https://github.com/pdeljanov/Symphonia) (MPL 2.0), and the microphone comes from
-[record](https://pub.dev/packages/record).
+[record](https://pub.dev/packages/record). The voices in the demos and tests are from
+[FLEURS](https://huggingface.co/datasets/google/fleurs) (CC BY 4.0).
 
 Shono is an independent project, not affiliated with tinyasr's authors. [Apache 2.0](LICENSE).
