@@ -33,8 +33,8 @@ dependencies:
 
 Needs Flutter 3.44, Android 6 (API 23) or iOS 13.
 
-Android builds use a prebuilt native library, checked against a SHA-256. iOS builds compile it for now, which needs
-[Rust](https://rustup.rs) on your Mac.
+The native library is prebuilt and checked against a SHA-256, so you do not need Rust. To compile it yourself, see
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 **iOS**: add to `ios/Runner/Info.plist`
 
