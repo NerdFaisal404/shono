@@ -1,5 +1,7 @@
 # Shono
 
+[![check](https://github.com/NerdFaisal404/shono/actions/workflows/check.yml/badge.svg)](https://github.com/NerdFaisal404/shono/actions/workflows/check.yml)
+
 **Offline speech-to-text for Flutter.** Live captions and file transcription in 75 languages, with models of about
 35 MB. No cloud, no API keys, no per-minute bill, and the audio never leaves the phone.
 
@@ -21,11 +23,16 @@ shono.listen().listen((transcript) {
 
 ## Install
 
-```sh
-flutter pub add shono
+Shono is not on pub.dev yet. Until then, add it from GitHub:
+
+```yaml
+dependencies:
+  shono:
+    git: https://github.com/NerdFaisal404/shono
 ```
 
-Needs Flutter 3.44, Android 6 (API 23) or iOS 13.
+Needs Flutter 3.44, Android 6 (API 23) or iOS 13, and for now [Rust](https://rustup.rs) on the computer that builds the
+app: the native library is compiled during the build.
 
 **iOS**: add to `ios/Runner/Info.plist`
 
@@ -113,6 +120,41 @@ shono.listen(hints: ['RevenueCat', 'Cumilla', 'Dr. Rahman']);
 
 A loaded model takes about 120 MB of memory. Call `shono.dispose()` when you are done with it.
 
+## Performance
+
+Measured with [`benchmark_test.dart`](example/integration_test/benchmark_test.dart) on 11 seconds of English speech:
+
+| Device | Load the model | File speed | Word on screen after | Final text after the end |
+|---|---|---|---|---|
+| Android 14 emulator (x86-64, GitHub runner) | 132 ms | 22x real time | 490 ms | 232 ms |
+
+*File speed* is seconds of speech transcribed per second of work. An emulator says little about a phone, so please run it
+on yours and open a pull request with the row it prints:
+
+```sh
+cd example && flutter test integration_test/benchmark_test.dart -d <device>
+```
+
+For phones, tinyasr itself reports about 48x real time on a Samsung Galaxy Z Fold7.
+
+### Accuracy
+
+Word error rate in percent, lower is better. These are
+[tinyasr's published results](https://dkaraush.github.io/tinyasr/benchmark.html) on the FLEURS and Common Voice 17 test
+sets, not measured by this project. *Apple* is the better of its two on-device recognizers.
+
+| Language | Shono (tinyasr) | Google ML Kit | Apple |
+|---|---|---|---|
+| English | 7.8 / 13.5 | 11.6 / 22.3 | **7.4 / 11.7** |
+| Spanish | 5.7 / 8.9 | 7.4 / 11.2 | **4.9 / 6.4** |
+| French | 8.8 / 13.6 | 19.2 / 24.4 | **7.1 / 10.8** |
+| Arabic | **5.0 / 6.2** | - | 19.1 / 24.6 |
+| Bengali | **14.4 / 9.9** | - | 71.4 / 69.3 |
+| Hindi | **10.4 / 10.8** | 26.5 / 28.2 | 26.1 / 29.6 |
+| Russian | **5.1 / 7.6** | 11.6 / 15.3 | 10.8 / 14.2 |
+| Indonesian | **5.9 / 6.3** | 10.2 / 9.9 | 7.5 / 8.2 |
+| Turkish | **7.5 / 7.9** | 10.8 / 11.7 | 12.7 / 14.6 |
+
 ## Hosting the models
 
 By default models come from [tinyasr's GitHub repository](https://github.com/dkaraush/tinyasr/tree/main/models), which is
@@ -171,9 +213,7 @@ Pass the code to `Shono.load`. Languages in the same row share one download.
 | Amharic `am` | 37 MB |
 | Belarusian `be` | 37 MB |
 
-Accuracy differs a lot between languages. See [tinyasr's benchmark](https://dkaraush.github.io/tinyasr/benchmark.html)
-for word error rates next to Apple's and Google's on-device recognizers, and try yours in the
-[web demo](https://dkaraush.github.io/tinyasr/web/).
+Accuracy differs a lot between languages, so try yours in the [web demo](https://dkaraush.github.io/tinyasr/web/).
 
 ## Example
 
@@ -191,15 +231,6 @@ Use `--release` to judge speed on your own phone.
 - Synthetic voices are sometimes not recognized at all. Test with people.
 - The native library adds about 3 MB per CPU architecture.
 - Phones that are too slow for live captions fall behind rather than drop audio.
-- No Rust needed: apps get a prebuilt library, checked against a SHA-256. To build it yourself, add this to your app's
-  `pubspec.yaml`:
-
-  ```yaml
-  hooks:
-    user_defines:
-      shono:
-        build_from_source: true
-  ```
 
 ## Credits
 

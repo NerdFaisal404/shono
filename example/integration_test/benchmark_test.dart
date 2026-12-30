@@ -20,7 +20,6 @@ void main() {
     await ModelStore().fetch('silero_vad.onnx');
     await ModelStore().fetch('${english.model}.tzf');
 
-    final memory = ProcessInfo.currentRss;
     final watch = Stopwatch()..start();
     final shono = await Shono.load('en');
     addTearDown(shono.dispose);
@@ -64,14 +63,13 @@ void main() {
     }
     final finishing = watch.elapsedMilliseconds;
     delays.sort();
-    final used = (ProcessInfo.currentRss - memory) >> 20;
 
     // ignore: avoid_print
     print(
       'BENCHMARK | ${Platform.operatingSystem} '
       '${Platform.operatingSystemVersion} | $loading ms '
       '| ${speed.toStringAsFixed(1)}x | ${delays[delays.length ~/ 2]} ms '
-      '| $finishing ms | $used MB |',
+      '| $finishing ms |',
     );
   }, timeout: const Timeout(Duration(minutes: 10)));
 }
