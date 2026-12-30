@@ -4,9 +4,17 @@ name: binaries
 on:
   push:
     tags: ["native-v*"]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: An existing native-v* tag to build again
+        required: true
 
 permissions:
   contents: write
+
+env:
+  TAG: ${{ inputs.tag || github.ref_name }}
 
 jobs:
   android:
@@ -18,6 +26,7 @@ jobs:
       TARGETS: aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.tag || github.ref }}" }
       - run: rustup target add $TARGETS && cargo install cargo-ndk --locked
       - name: Build
         working-directory: native
@@ -27,9 +36,9 @@ jobs:
             cargo ndk --target "$target" --platform 23 -- rustc --release --locked --lib --crate-type cdylib
             cp "target/$target/release/libshono.so" "out/$target.so"
           done
-      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --notes "Native libraries" || true
+      - run: gh release create "$TAG" --verify-tag --notes "Native libraries" || true
         env: { GH_TOKEN: "${{ github.token }}" }
-      - run: gh release upload "$GITHUB_REF_NAME" native/out/* --clobber
+      - run: gh release upload "$TAG" native/out/* --clobber
         env: { GH_TOKEN: "${{ github.token }}" }
 
   apple:
@@ -42,6 +51,7 @@ jobs:
       TARGETS: aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin
     steps:
       - uses: actions/checkout@v4
+        with: { ref: "${{ inputs.tag || github.ref }}" }
       - run: rustup target add $TARGETS
       - name: Build
         working-directory: native
@@ -51,5 +61,5 @@ jobs:
             cargo rustc --release --locked --lib --crate-type cdylib --target "$target"
             cp "target/$target/release/libshono.dylib" "out/$target.dylib"
           done
-      - run: gh release upload "$GITHUB_REF_NAME" native/out/* --clobber
+      - run: gh release upload "$TAG" native/out/* --clobber
         env: { GH_TOKEN: "${{ github.token }}" }
