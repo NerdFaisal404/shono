@@ -63,7 +63,5 @@ class TranscriptView extends StatelessWidget {
 void showError(BuildContext context, Object error) {
   if (!context.mounted) return;
   final message = error is ShonoException ? error.message : '$error';
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(message)));
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }

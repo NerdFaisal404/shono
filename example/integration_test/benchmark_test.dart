@@ -43,11 +43,7 @@ void main() {
     // The microphone gives audio in small pieces, and so does this.
     Stream<Uint8List> pieces() async* {
       for (var at = 0; at < pcm.length; at += 3200) {
-        yield Uint8List.sublistView(
-          pcm,
-          at,
-          (at + 3200).clamp(0, pcm.length),
-        );
+        yield Uint8List.sublistView(pcm, at, (at + 3200).clamp(0, pcm.length));
       }
     }
 

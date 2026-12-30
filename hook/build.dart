@@ -115,10 +115,15 @@ Future<Uri> _compile(
 
   final build = input.outputDirectoryShared.resolve('cargo/');
   await _run('rustup', ['target', 'add', target], crate, const {});
-  await _run('cargo', [
-    ...['rustc', '--release', '--locked', '--lib', '--crate-type', 'cdylib'],
-    ...['--target', target, '--target-dir', build.toFilePath()],
-  ], crate, env);
+  await _run(
+    'cargo',
+    [
+      ...['rustc', '--release', '--locked', '--lib', '--crate-type', 'cdylib'],
+      ...['--target', target, '--target-dir', build.toFilePath()],
+    ],
+    crate,
+    env,
+  );
   final name = code.targetOS.dylibFileName('shono');
   return build.resolve('$target/release/$name');
 }
