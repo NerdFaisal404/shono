@@ -38,6 +38,7 @@ jobs:
 
   example:
     strategy:
+      fail-fast: false
       matrix:
         include:
           - { os: ubuntu-latest, build: apk --debug }
