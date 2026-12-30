@@ -3,7 +3,12 @@ import 'package:shono/shono.dart';
 import 'package:shono/src/checksums.dart';
 
 void main() {
-  List<dynamic> word(String text, {bool joined = false}) => [text, 0, 1, joined];
+  List<dynamic> word(String text, {bool joined = false}) => [
+    text,
+    0,
+    1,
+    joined,
+  ];
 
   test('settled words replace the guess they came from', () {
     var transcript = const Transcript().next({
@@ -35,7 +40,10 @@ void main() {
   });
 
   test('file progress carries over', () {
-    final half = const Transcript().next({'words': <dynamic>[], 'progress': 0.5});
+    final half = const Transcript().next({
+      'words': <dynamic>[],
+      'progress': 0.5,
+    });
     expect(half.next({'words': <dynamic>[]}).progress, 0.5);
   });
 

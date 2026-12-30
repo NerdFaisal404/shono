@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shono/shono.dart';
 
 const _rightToLeft = {'ar', 'fa', 'he', 'ur', 'ku-Sorani'};
@@ -61,9 +61,6 @@ class TranscriptView extends StatelessWidget {
 }
 
 void showError(BuildContext context, Object error) {
-  if (!context.mounted) return;
   final message = error is ShonoException ? error.message : '$error';
-  ScaffoldMessenger.of(
-    context,
-  ).showSnackBar(SnackBar(content: Text(message)));
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
 }

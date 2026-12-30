@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shono/shono.dart';
 
 import 'speech_model.dart';
@@ -25,7 +25,9 @@ class _LivePageState extends State<LivePage> {
       _transcript = const Transcript();
       _listening = shono.listen().listen(
         (transcript) => setState(() => _transcript = transcript),
-        onError: (Object error) => showError(context, error),
+        onError: (Object error) {
+          if (mounted) showError(context, error);
+        },
         onDone: () => setState(() => _listening = null),
       );
     });
