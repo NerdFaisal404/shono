@@ -26,8 +26,8 @@ class _LivePageState extends State<LivePage> {
       _listening = shono.listen().listen(
         (transcript) => setState(() => _transcript = transcript),
         onError: (Object error) {
- if (mounted) showError(context, error);
- },
+          if (mounted) showError(context, error);
+        },
         onDone: () => setState(() => _listening = null),
       );
     });

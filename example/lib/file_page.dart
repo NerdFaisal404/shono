@@ -56,8 +56,8 @@ class _FilePageState extends State<FilePage> {
               }
             }),
             onError: (Object error) {
- if (mounted) showError(context, error);
- },
+              if (mounted) showError(context, error);
+            },
             onDone: () => setState(() => _work = null),
           );
     });
