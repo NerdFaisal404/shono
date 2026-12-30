@@ -1,0 +1,53 @@
+# Builds the native libraries for a `native-v*` tag and attaches them to its
+# release. Then run tool/pin_binaries.sh.
+name: binaries
+on:
+  push:
+    tags: ["native-v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    env:
+      RUSTFLAGS: -Clink-arg=-Wl,-z,max-page-size=16384
+      TARGETS: aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add $TARGETS && cargo install cargo-ndk --locked
+      - name: Build
+        working-directory: native
+        run: |
+          mkdir out
+          for target in $TARGETS; do
+            cargo ndk --target "$target" --platform 23 -- rustc --release --locked --lib --crate-type cdylib
+            cp "target/$target/release/libshono.so" "out/$target.so"
+          done
+      - run: gh release create "$GITHUB_REF_NAME" --verify-tag --notes "Native libraries" || true
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - run: gh release upload "$GITHUB_REF_NAME" native/out/* --clobber
+        env: { GH_TOKEN: "${{ github.token }}" }
+
+  apple:
+    needs: android
+    runs-on: macos-latest
+    env:
+      RUSTFLAGS: -Clink-arg=-Wl,-headerpad_max_install_names
+      IPHONEOS_DEPLOYMENT_TARGET: "13.0"
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+      TARGETS: aarch64-apple-ios aarch64-apple-ios-sim x86_64-apple-ios aarch64-apple-darwin x86_64-apple-darwin
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup target add $TARGETS
+      - name: Build
+        working-directory: native
+        run: |
+          mkdir out
+          for target in $TARGETS; do
+            cargo rustc --release --locked --lib --crate-type cdylib --target "$target"
+            cp "target/$target/release/libshono.dylib" "out/$target.dylib"
+          done
+      - run: gh release upload "$GITHUB_REF_NAME" native/out/* --clobber
+        env: { GH_TOKEN: "${{ github.token }}" }
