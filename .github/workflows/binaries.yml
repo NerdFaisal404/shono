@@ -12,7 +12,9 @@ jobs:
   android:
     runs-on: ubuntu-latest
     env:
-      RUSTFLAGS: -Clink-arg=-Wl,-z,max-page-size=16384
+      CARGO_TARGET_AARCH64_LINUX_ANDROID_RUSTFLAGS: -Clink-arg=-Wl,-z,max-page-size=16384
+      CARGO_TARGET_ARMV7_LINUX_ANDROIDEABI_RUSTFLAGS: -Clink-arg=-Wl,-z,max-page-size=16384 -Ctarget-feature=+neon
+      CARGO_TARGET_X86_64_LINUX_ANDROID_RUSTFLAGS: -Clink-arg=-Wl,-z,max-page-size=16384
       TARGETS: aarch64-linux-android armv7-linux-androideabi x86_64-linux-android
     steps:
       - uses: actions/checkout@v4

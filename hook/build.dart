@@ -103,7 +103,8 @@ Future<Uri> _compile(
       env[linker.replaceAll('-', '_')] = code.cCompiler!.compiler.toFilePath();
       env['RUSTFLAGS'] =
           '-Clink-arg=--target=$triple${code.android.targetNdkApi} '
-          '-Clink-arg=-Wl,-z,max-page-size=16384';
+          '-Clink-arg=-Wl,-z,max-page-size=16384'
+          '${target.startsWith('armv7') ? ' -Ctarget-feature=+neon' : ''}';
     case OS.iOS || OS.macOS:
       final (variable, version) = code.targetOS == OS.iOS
           ? ('IPHONEOS_DEPLOYMENT_TARGET', code.iOS.deploymentVersion)
